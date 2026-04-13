@@ -1,0 +1,117 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{zhou2023soft}
+J.-y. Zhou, C.-h. Yang, X.-l. Wang, S.-y. Cao, A soft sensor modeling framework embedded with domain knowledge based on spatio-temporal deep lstm for process industry, Engineering Applications of Artificial Intelligence 126 (2023) 106847, doi:{\color{blue} \href{https://doi.org/10.1016/j.engappai.2023.106847} {10.1016/j.engappai.2023.106847}}.
+
+\bibitem{faisal2022nearest}
+S.~Faisal, G.~Tutz, Nearest neighbor imputation for categorical data by weighting of attributes, Information Sciences 592 (2022) 306--319, doi:{\color{blue} \href{https://doi.org/10.1016/j.ins.2022.01.056} {10.1016/j.ins.2022.01.056}}.
+
+\bibitem{fan2022kernel}
+J.~Fan, T.~W. Chow, S.~J. Qin, Kernel-based statistical process monitoring and fault detection in the presence of missing data, IEEE Transactions on Industrial Informatics 18~(7) (2022) 4477--4487, doi:{\color{blue} \href{https://doi.org/10.1109/TII.2021.3119377} {10.1109/TII.2021.3119377}}.
+
+\bibitem{utama2024improving}
+A.~B.~P. Utama, A.~P. Wibawa, A.~N. Handayani, W.~S.~G. Irianto, A.~Nyoto, et~al., Improving time-series forecasting performance using imputation techniques in deep learning, in: 2024 International Conference on Smart Computing, IoT and Machine Learning (SIML), IEEE, 2024, pp. 232--238, doi:{\color{blue} \href{https://doi.org/10.1109/SIML61815.2024.10578273} {10.1109/SIML61815.2024.10578273}}.
+
+\bibitem{cao2018brits}
+W.~Cao, D.~Wang, J.~Li, H.~Zhou, L.~Li, Y.~Li, Brits: Bidirectional recurrent imputation for time series, Advances in neural information processing systems 31, doi:{\color{blue} \href{https://doi.org/10.48550/arXiv.1805.10572} {10.48550/arXiv.1805.10572}} (2018).
+
+\bibitem{che2018recurrent}
+Z.~Che, S.~Purushotham, K.~Cho, D.~Sontag, Y.~Liu, Recurrent neural networks for multivariate time series with missing values, Scientific Reports 8~(1) (2018) 6085--6085, doi:{\color{blue} \href{https://doi.org/10.1038/s41598-018-24271-9} {10.1038/s41598-018-24271-9}}.
+
+\bibitem{yoon2018estimating}
+J.~Yoon, W.~R. Zame, M.~Van Der~Schaar, Estimating missing data in temporal data streams using multi-directional recurrent neural networks, IEEE Transactions on Biomedical Engineering 66~(5) (2018) 1477--1490, doi:{\color{blue} \href{https://doi.org/10.1109/TBME.2018.2874712} {10.1109/TBME.2018.2874712}}.
+
+\bibitem{tan2025missing}
+X.~Tan, W.~Chen, X.~Tan, C.~Fan, Y.~Mao, K.~Cheng, B.~Du, Missing data imputation in tunnel monitoring with a spatio-temporal correlation fused machine learning model, Journal of Civil Structural Health Monitoring 15~(5) (2025) 1337--1348, doi:{\color{blue} \href{https://doi.org/10.1007/s13349-024-00877-8} {10.1007/s13349-024-00877-8}}.
+
+\bibitem{yenilmez2025performance}
+{\.I}.~Yenilmez, Performance of imputation techniques: A comprehensive simulation study using the transformer model, Sigma Journal of Engineering and Natural Sciences 43~(1) (2025) 199--212, doi:{\color{blue} \href{https://doi.org/10.1016/j.eswa.2023.122666} {10.1016/j.eswa.2023.122666}}.
+
+\bibitem{du2023saits}
+W.~Du, D.~C{\^o}t{\'e}, Y.~Liu, Saits: Self-attention-based imputation for time series, Expert Systems with Applications 219 (2023) 119619, doi:{\color{blue} \href{https://doi.org/10.1016/j.eswa.2023.119619} {10.1016/j.eswa.2023.119619}}.
+
+\bibitem{nie2024imputeformer}
+T.~Nie, G.~Qin, W.~Ma, Y.~Mei, J.~Sun, Imputeformer: Low rankness-induced transformers for generalizable spatiotemporal imputation, in: Proceedings of the 30th ACM SIGKDD conference on knowledge discovery and data mining, 2024, pp. 2260--2271, doi:{\color{blue} \href{https://doi.org/10.1145/3637528.3671751} {10.1145/3637528.3671751}}.
+
+\bibitem{hong2024sand}
+J.-S. Hong, J.~Yao, J.~W. Mueller, J.-L. Wang, Sand: Smooth imputation of sparse and noisy functional data with transformer networks, Advances in Neural Information Processing Systems 37 (2024) 134024--134042, doi:{\color{blue} \href{https://doi.org/10.52202/079017-4259} {10.52202/079017-4259}}.
+
+\bibitem{liu2025heterogeneous}
+C.~Liu, Z.~Zhu, W.~Hao, G.~Sun, Heterogeneous multivariate time series imputation by transformer model with missing position encoding, Expert Systems with Applications 271 (2025) 126435, doi:{\color{blue} \href{https://doi.org/10.1016/j.eswa.2025.126435} {10.1016/j.eswa.2025.126435}}.
+
+\bibitem{li2025industrial}
+X.-Y. Li, Y.~Xu, Q.-X. Zhu, Y.-L. He, Industrial data imputation based on multiscale spatiotemporal information embedding with asymmetrical transformer, IEEE Transactions on Neural Networks and Learning Systems 36~(8) (2025) 14937--14948, doi:{\color{blue} \href{https://doi.org/10.1109/TNNLS.2025.3527581} {10.1109/TNNLS.2025.35275816}}.
+
+\bibitem{fan2022multimode}
+J.~Fan, Multi-mode deep matrix and tensor factorization, in: International Conference on Learning Representations, 2022, url:{\color{blue} \href{https://openreview.net/forum?id=6YVIk0sAkF_} {https://openreview.net/forum?id=6YVIk0sAkF\_}}.
+
+\bibitem{cao2024survey}
+H.~Cao, C.~Tan, Z.~Gao, Y.~Xu, G.~Chen, P.-A. Heng, S.~Z. Li, A survey on generative diffusion models, IEEE transactions on knowledge and data engineering 36~(7) (2024) 2814--2830, doi:{\color{blue} \href{https://doi.org/10.1109/TKDE.2024.3361474} {10.1109/TKDE.2024.3361474}}.
+
+\bibitem{chen2023imdiffusion}
+Y.~Chen, C.~Zhang, M.~Ma, Y.~Liu, R.~Ding, B.~Li, S.~He, S.~Rajmohan, Q.~Lin, D.~Zhang, Imdiffusion: Imputed diffusion models for multivariate time series anomaly detection, Proceedings of the VLDB Endowment 17~(3) (2023) 359--372, doi:{\color{blue} \href{https://doi.org/10.14778/3632093.3632101} {10.14778/3632093.3632101}}.
+
+\bibitem{yuan2024missing}
+X.~Yuan, J.~Zhang, K.~Wang, Y.~Wang, C.~Yang, W.~Gui, F.~Shen, L.~Ye, Missing data imputation for industrial time series with adaptive median iteration based on generative adversarial networks, IEEE Sensors Journal 24~(21) (2024) 35081--35091, doi:{\color{blue} \href{https://doi.org/10.1109/JSEN.2024.3457625} {10.1109/JSEN.2024.3457625}}.
+
+\bibitem{zhou2024mtsci}
+J.~Zhou, J.~Li, G.~Zheng, X.~Wang, C.~Zhou, Mtsci: A conditional diffusion model for multivariate time series consistent imputation, in: Proceedings of the 33rd ACM International Conference on Information and Knowledge Management, 2024, pp. 3474--3483, doi:{\color{blue} \href{https://doi.org/10.1145/3627673.3679532} {10.1145/3627673.3679532}}.
+
+\bibitem{fang2024bayotide}
+S.~Fang, Q.~Wen, Y.~Luo, S.~Zhe, L.~Sun, Bayotide: Bayesian online multivariate time series imputation with functional decomposition, in: Proceedings of the 41st International Conference on Machine Learning, 2024, pp. 12993--13009, doi:{\color{blue} \href{https://doi.org/10.48550/arXiv.2308.14906} {10.48550/arXiv.2308.14906}}.
+
+\bibitem{kim2021end}
+J.~Kim, T.~Kim, J.-H. Choi, J.~Choo, End-to-end multi-task learning of missing value imputation and forecasting in time-series data, in: 2020 25th International Conference on Pattern Recognition (ICPR), IEEE, 2021, pp. 8849--8856, doi:{\color{blue} \href{https://doi.org/10.1109/ICPR48806.2021.9412112} {10.1109/ICPR48806.2021.9412112}}.
+
+\bibitem{zhang2023trid}
+K.~Zhang, C.~Li, Q.~Yang, Trid-mae: A generic pre-trained model for multivariate time series with missing values, in: Proceedings of the 32nd ACM International Conference on Information and Knowledge Management, 2023, pp. 3164--3173, doi:{\color{blue} \href{https://doi.org/10.1145/3583780.3615097} {10.1145/3583780.3615097}}.
+
+\bibitem{chen2024biased}
+X.~Chen, X.~Li, B.~Liu, Z.~Li, Biased temporal convolution graph network for time series forecasting with missing values, in: The Twelfth International Conference on Learning Representations, 2024, url:{\color{blue} \href{https://openreview.net/forum?id=O9nZCwdGcG} {https://openreview.net/forum?id=O9nZCwdGcG}}.
+
+\bibitem{yu2024ginar}
+C.~Yu, F.~Wang, Z.~Shao, T.~Qian, Z.~Zhang, W.~Wei, Y.~Xu, Ginar: An end-to-end multivariate time series forecasting model suitable for variable missing, in: Proceedings of the 30th ACM SIGKDD conference on knowledge discovery and data mining, 2024, pp. 3989--4000, doi:{\color{blue} \href{https://doi.org/10.1145/3637528.3672055} {10.1145/3637528.3672055}}.
+
+\bibitem{yu2025ginar+}
+C.~Yu, F.~Wang, Z.~Shao, T.~Qian, Z.~Zhang, W.~Wei, Z.~An, Q.~Wang, Y.~Xu, Ginar+: A robust end-to-end framework for multivariate time series forecasting with missing values, IEEE Transactions on Knowledge and Data Engineering 37~(8) (2025) 4635--4648, doi:{\color{blue} \href{https://doi.org/10.1109/TKDE.2025.3569649} {10.1109/TKDE.2025.3569649}}.
+
+\bibitem{ma2025ibn}
+S.~Ma, T.~Zhang, Q.~Xia, Y.-B. Zhao, Ibn: An interpretable bidirectional-modeling network for multivariate time series forecasting with variable missing, doi:{\color{blue} \href{https://arxiv.org/abs/2509.07725} {https://arxiv.org/abs/2509.07725}} (2025).
+\newblock \href {http://arxiv.org/abs/2509.07725} {\path{arXiv:2509.07725}}.
+
+\bibitem{pang2025diffmissing}
+B.~Pang, W.~Li, Z.~Liang, Y.~Chen, Z.~Wang, M.~Youssef, Diffmissing: Denoising diffusion model for multivariate time series forecasting with variable missing, in: 2025 IEEE International Conference on Multimedia and Expo (ICME), IEEE, 2025, pp. 1--6, doi:{\color{blue} \href{https://doi.org/10.1109/ICME59968.2025.11210227} {10.1109/ICME59968.2025.11210227}}.
+
+\bibitem{xiao2024unsupervised}
+F.~Xiao, J.~Fan, Unsupervised anomaly detection in the presence of missing values, Advances in Neural Information Processing Systems 37 (2024) 138130--138162, doi:{\color{blue} \href{https://doi.org/10.52202/079017-4385} {10.52202/079017-4385}}.
+
+\bibitem{zhang2025loss}
+S.~Zhang, J.~Wang, S.~Nie, J.~Yue, W.~Zhu, Y.~Lin, Loss or gain: Hierarchical conditional information bottleneck approach for incomplete time series classification, in: Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V. 2, 2025, pp. 3796--3807, doi:{\color{blue} \href{https://doi.org/10.1145/3711896.3737033} {10.1145/3711896.3737033}}.
+
+\bibitem{nauta2019causal}
+M.~Nauta, D.~Bucur, C.~Seifert, Causal discovery with attention-based convolutional neural networks, Machine Learning and Knowledge Extraction 1~(1) (2019) 19, doi:{\color{blue} \href{https://doi.org/10.3390/make1010019} {10.3390/make1010019}}.
+
+\bibitem{bano2023summarization}
+S.~Bano, S.~Khalid, N.~M. Tairan, H.~Shah, H.~A. Khattak, Summarization of scholarly articles using bert and bigru: Deep learning-based extractive approach, Journal of King Saud University-Computer and Information Sciences 35~(9) (2023) 101739, doi:{\color{blue} \href{https://doi.org/10.1016/j.jksuci.2023.101739} {10.1016/j.jksuci.2023.101739}}.
+
+\bibitem{wutimesnet}
+H.~Wu, T.~Hu, Y.~Liu, H.~Zhou, J.~Wang, M.~Long, Timesnet: Temporal 2d-variation modeling for general time series analysis, in: The Eleventh International Conference on Learning Representations, doi:{\color{blue} \href{https://doi.org/10.48550/arXiv.2210.02186} {10.48550/arXiv.2210.02186}}.
+
+\bibitem{liuitransformer}
+Y.~Liu, T.~Hu, H.~Zhang, H.~Wu, S.~Wang, L.~Ma, M.~Long, itransformer: Inverted transformers are effective for time series forecasting, in: The Twelfth International Conference on Learning Representations, doi:{\color{blue} \href{https://doi.org/10.48550/arXiv.2310.06625} {10.48550/arXiv.2310.06625}}.
+
+\bibitem{patane2021echo}
+L.~Patan{\`e}, M.~G. Xibilia, Echo-state networks for soft sensor design in an sru process, Information Sciences 566 (2021) 195--214, doi:{\color{blue} \href{https://doi.org/10.1016/j.ins.2021.03.013} {10.1016/j.ins.2021.03.013}}.
+
+\bibitem{fortuna2003soft}
+L.~Fortuna, A.~Rizzo, M.~Sinatra, M.~G. Xibilia, Soft analyzers for a sulfur recovery unit, Control Engineering Practice 11~(12) (2003) 1491--1500, doi:{\color{blue} \href{https://doi.org/10.1016/S0967-0661(03)00079-0} {10.1016/S0967-0661(03)00079-0}}.
+
+\bibitem{zafar2022comparison}
+A.~Zafar, M.~Aamir, N.~Mohd~Nawi, A.~Arshad, S.~Riaz, A.~Alruban, A.~K. Dutta, S.~Almotairi, A comparison of pooling methods for convolutional neural networks, Applied Sciences 12~(17) (2022) 8643, doi:{\color{blue} \href{https://doi.org/10.3390/app12178643} {10.3390/app12178643}}.
+
+\end{thebibliography}

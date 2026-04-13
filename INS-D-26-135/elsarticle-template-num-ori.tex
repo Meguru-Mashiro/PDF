@@ -1,0 +1,638 @@
+%% 
+%% Copyright 2007-2025 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%% SP 2008/03/01
+%% $Id: elsarticle-template-num.tex 272 2025-01-09 17:36:26Z rishi $
+%%
+%%\documentclass[preprint,12pt]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+\documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsmath package provides various useful equation environments.
+\usepackage{amsmath}
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{multirow}   % 用于纵向合并单元格
+\usepackage{makecell}   % 用于在单元格内手动换行 (\makecell)
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, citecolor=blue, linkcolor=blue, urlcolor=blue} % 超链接
+%图表格式
+\usepackage[font=small,labelfont=bf]{caption}
+% 设置图标题格式
+\captionsetup[figure]{name={Fig.},labelsep=period}
+\captionsetup[table]{name={Table},labelsep=period}
+%warning
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+ % 用于黄色高亮
+\usepackage{soul}
+\usepackage{xcolor}
+\sethlcolor{yellow}
+\journal{Information Sciences}
+\begin{document}
+\renewcommand{\thealgorithm}{} % 去除算法编号
+\begin{frontmatter}
+\title{A Cross-Frequency Iterative Learning–Based Imputation and Prediction Model for Industrial Data with Missing Values} %% Article title
+
+ %% Author name
+\author[1]{Junzhong Xie}
+\author[1]{Yonggang Li\corref{cor1}}
+\ead{liyonggang@csu.edu.cn} 
+\author[1]{Shulong Yin}
+\author[1]{Yuqian Zhao}
+\cortext[cor1]{Corresponding author}
+\address[1]{School of Automation, Central South University, Changsha, 410083, China}
+%% Abstract
+\begin{abstract}
+%% Text of abstract
+  Quality prediction is essential for achieving optimal control in industrial processes. However, process variables and quality indicators are typically sampled at different frequencies, and data are often missing due to high assay costs, recording omissions, and other operational factors, which can significantly impair quality prediction modeling. Conventional approaches decouple imputation and prediction into two independent stages, which makes it difficult to ensure that the imputed data satisfy the requirements of quality prediction. Moreover, these methods often overlook the multi-rate sampling characteristics of industrial data. To address these issues, this paper proposes a unified joint imputation-prediction model tailored for cross-frequency industrial data with missing values. First, a causal convolution-enhanced dynamic weight aggregation mechanism is designed, which adaptively fuses high-frequency information under the guidance of low-frequency labels, thereby achieving effective cross-frequency alignment. Furthermore, a mask-aware imputation network is constructed, which can effectively impute missing data across frequencies. Finally, a joint training strategy is adopted to synergistically optimize reconstruction, imputation, and prediction within a unified end-to-end framework. Experiments on two datasets, the sulfur recovery unit (SRU) and the smelting process datasets, demonstrate that the proposed method outperforms existing mainstream methods in prediction accuracy, with MAE of 0.5837/0.5717 (\(\rm H_2S/SO_2\)) on SRU and 9.0364/0.0115/0.3557 (matte temperature/Fe-Si ratio/grade) on smelting.
+\end{abstract}
+
+% %%Graphical abstract
+% \begin{graphicalabstract}
+% %%\includegraphics{grabs}
+% \end{graphicalabstract}
+
+% %%Research highlights
+% \begin{highlights}
+% \item Joint imputation-prediction model for cross-frequency industrial time series.
+% \item Causal convolution-enhanced dynamic aggregation aligns multi-rate data.
+% \item End-to-end multi-task learning avoids error accumulation in two-stage methods.
+% \end{highlights}
+
+%% Keywords
+\begin{keyword}
+%% keywords here, in the form: keyword \sep keyword
+Quality prediction \sep Cross-frequency modeling \sep Data imputation \sep Joint modeling
+%% PACS codes here, in the form: \PACS code \sep code
+%% MSC codes here, in the form: \MSC code \sep code
+%% or \MSC[2008] code \sep code (2000 is the default)
+\end{keyword}
+\end{frontmatter}
+%% Add \usepackage{lineno} before \begin{document} and uncomment 
+%% following line to enable line numbers
+%% \linenumbers
+%% main text
+%%
+%% Use \section commands to start a section
+\section{Introduction}
+\label{sec1}
+%% Labels are used to cross-reference an item using \ref command.
+Accurate prediction of key quality indicators is essential for production optimization, energy consumption regulation, and product quality control in industrial processes. Most industrial processes exhibit complex mechanisms and strong nonlinearities, making it difficult to construct precise mechanism models. Consequently, data-driven modeling has become the predominant approach, whose performance critically depends on data quality and completeness. However, data acquisition in real-world industrial settings often encounter certain issues. Key quality indicators are typically obtained through offline laboratory assays or manual on-site entries, resulting in low and non-continuous sampling \citep{zhou2023soft}. While high-frequency process variables are continuously recorded by reliable DCS systems and rarely contain missing values, which can be effectively handled by simple preprocessing. In addition, due to high assay costs, recording omissions, equipment failure and other operational factors, missing values are prevalent in observational data.
+
+Industrial processes are inherently dynamic. The variations of quality indicators depends not only on their own historical states but also on the dynamic evolution of process variables over a preceding interval. Directly discarding time points with missing values during modeling would lead to the loss of critical temporal dynamics, making it difficult to accurately capture these dynamic dependencies. To address this, researchers have adopted time series imputation methods to recover missing values while preserving temporal consistency. Imputation methodologies have evolved from traditional statistical models to deep learning-based approaches. Traditional approaches, such as linear interpolation, forward-backward filling, or K-nearest neighbor (KNN) interpolation \citep{faisal2022nearest} often rely on simple statistical assumptions. While computationally efficient, the core assumptions of these methods, such as local data smoothness or linear variation, often fail to hold in complex nonlinear industrial processes, resulting in severely distorted imputation results. To handle nonlinear structures in missing data, Fan et al.~\citep{fan2022kernel} proposed fast incremental nonlinear matrix completion (FINLMC),  which exploits kernel methods to recover missing entries in high-rank matrices. In recent years, deep learning technology has significantly advanced the development of time series imputation methods due to its powerful nonlinear modeling and adaptive feature extraction capabilities \citep{utama2024improving}. Early work primarily focused on recurrent neural networks (RNNs) architectures. Models such as bidirectional recurrent imputation for time series (BRITS) \citep{cao2018brits}, gated recurrent unit with decay (GRU-D) \citep{che2018recurrent} and multi-directional RNN (M-RNN) \citep{yoon2018estimating} effectively captured temporal dynamics under data missing through time decay mechanisms or bidirectional modeling strategies, becoming classical methods in the imputation field. Tan et al.~\citep{tan2025missing} developed a spatio-temporal recurrent neural network (ST-RNN) that fuses spatial dependencies with temporal dynamics for robust imputation under continuous block-wise missing scenarios. With the rise of attention mechanisms, Transformer-based imputation models \citep{yenilmez2025performance} have become a research focus. These models explicitly model variable dependencies and temporal dynamics through self-attention mechanisms, substantially improving long-range dependency modeling. For example, Du et al.\citep{du2023saits} proposed the self-attention-based imputation for time series (SAITS) model, introducing the diagonal masked self-attention (DMSA) mechanism to jointly optimize imputation and reconstruction tasks. Nie et al.\citep{nie2024imputeformer} proposed ImputeFormer, leveraging low-rank induced priors to assume an underlying low-dimensional structure in multivariate time series, enhancing imputation stability. Other variants further extended Transformer applications in complex industrial imputation scenarios, such as self-attention on derivatives (SAND) \citep{hong2024sand} with smoothness constraints, heterogeneous sequence imputation models \citep{liu2025heterogeneous} with missing position encoding, and asymmetric Transformers \citep{li2025industrial} with multi-scale spatiotemporal embedding. In addition to attention mechanisms, deep matrix and tensor factorization integrates neural networks with traditional decomposition to exploit full nonlinearity in tensor-structured data. Fan et al.~\citep{fan2022multimode} proposed multi-mode deep tensor factorization that stacks multi-layer neural networks on factor matrices, achieving tighter generalization error bounds than conventional tensor decomposition methods. To improve the diversity and dynamic consistency of the imputed results, generative models \citep{cao2024survey} have also been introduced. By learning the underlying data distribution, these methods can produce high-fidelity and diverse imputations. For example, Chen et al.\citep{chen2023imdiffusion} proposed the imputed diffusion models (ImDiffusion), introducing diffusion models to time series imputation. Yuan et al.\citep{yuan2024missing} employed a generative adversarial network (GAN) framework combined with adaptive median iteration strategies. Zhou et al. \citep{zhou2024mtsci} proposed the multivariate time series consistent imputation (MTSCI), a conditional diffusion model, which ensures dynamic consistency between imputed values and observations, and across time windows, through complementary mask comparison and adjacent-window information fusion. In addition, probabilistic graphical models and bayesian inference offer effective approaches for uncertainty-aware imputation. For example, Fang et al.\citep{fang2024bayotide} proposed the bayesian online multivariate time series imputation with functional decomposition (BayOTIDE), a framework that enables real-time, uncertainty-aware imputation. The above methods have achieved remarkable progress in pure imputation tasks, providing powerful tools for restoring data completeness.
+
+However, in industrial prediction-oriented modeling, decoupling imputation and prediction into two independent stages may constrain overall performance. Imputation models are typically trained independently of downstream prediction objectives, which fail to adequately account for the specific requirements of prediction tasks regarding temporal dynamic consistency and variable coupling relationships; meanwhile, prediction models cannot provide feedback to guide the imputation process to correct errors, leading to error accumulation or inappropriate smoothing of critical information. Although this task decoupling has proven effective in general imputation tasks, it struggles to achieve collaborative optimization of imputation and prediction in specific industrial scenarios characterized by strong nonlinearity and high missing rates. To overcome this bottleneck, researchers have begun exploring an end-to-end joint modeling paradigm that integrate imputation with downstream tasks (prediction, classification, etc.). This paradigm aims to embed imputation as an implicit capability of the model for direct optimization toward the final prediction objective. Recent work has made significant progress in this direction. Kim et al.\citep{kim2021end} proposed an end-to-end time series model that integrates observations and imputed values through a gating mechanism, and jointly optimizes imputation and prediction tasks. Based on pretraining strategies, Zhang et al.~\citep{zhang2023trid} introduced TriD-MAE, a masked autoencoder pretrained on diverse missing patterns to enhance generalization capability under varying missing rates. Chen et al.~\citep{chen2024biased} designed a biased temporal convolution graph network that dynamically adjusts convolutional kernel weights to mitigate prediction bias induced by missing observations.  Yu et al.\citep{yu2024ginar} proposed the graph interpolation attention recursive network (GinAR) for variable missing scenarios, designing interpolation attention mechanisms to implicitly recover missing variables during prediction. They further enhanced its robustness to data with varying missing rates by training GinAR with contrastive learning, resulting in GinAR+ \citep{yu2025ginar+}. Ma et al.\citep{ma2025ibn} subsequently proposed the interpretable bidirectional-modeling network (IBN), introducing uncertainty-aware interpolation and gaussian kernel graph convolution to enhance prediction robustness and interpretability. Pang et al.~\citep{pang2025diffmissing} developed DiffMissing, an end-to-end denoising diffusion model that combines a contextual encoder with adaptive sparse attention to implicitly recover missing variables while preserving cross-variable consistency. In unsupervised anomaly detection tasks, Xiao et al.\citep{xiao2024unsupervised} proposed an end-to-end method that integrates data imputation with anomaly detection into a unified optimization problem, learning to generate pseudo-abnormal samples to mitigate imputation bias. In classification tasks, Zhang et al.\citep{zhang2025loss} proposed the HCIB framework, which jointly optimizes missing data imputation and category discrimination through hierarchical conditional information bottleneck, emphasizing the task effectiveness of imputation results rather than reconstruction fidelity. These works collectively demonstrate that jointly modeling imputation with downstream tasks is an effective strategy for improving prediction performance in scenarios with missing data. However, in real-world industrial processes, key quality indicators are often sampled at an hour-level frequency, while process control variables such as flow rates or pressures are continuously recorded by DCS systems at a minute-level frequency. This results in a pronounced cross-frequency characteristic, and even among quality indicators, sampling rates may differ. In this context, effectively jointly modeling missing data imputation and prediction under multi-rate sampling conditions is essential for accurate industrial quality prediction. Existing joint models mostly assume uniform sampling rates or lack explicitly designed cross-frequency alignment mechanisms, and thus fail to adequately address the problem of time series imputation and prediction under multi-rate scenarios. Therefore, this paper proposes a unified joint imputation-prediction model tailored for cross-frequency industrial data with missing values. The main contributions of this paper are summarized as follows:
+\begin{enumerate}[(1)]
+    \item Propose a causal convolution-enhanced dynamic weight aggregation mechanism for cross-frequency temporal information fusion, which uses low-frequency labels to guide adaptive weighted fusion of segmented high-frequency data, achieving data alignment and effectively alleviating the problem of cross-frequency information dilution.
+    \item Construct a end-to-end data imputation and quality prediction model, which first performs imputation using cross-frequency time-dimensionality-reduced features and then leverages the imputed data to conduct quality prediction, effectively avoiding error accumulation inherent in two-stage approaches.
+    \item Design a joint multi-task iterative learning strategy, which jointly optimizes reconstruction loss, imputation loss, and prediction loss by introducing random masking and dynamically updated mechanisms, gradually converging toward the true observed values and thereby enabling collaborative optimization of imputation and prediction.
+\end{enumerate}
+
+The rest of this work is organized as follows:
+Section~\ref{sec2} formulates the problem and presents the overall model framework. Section~\ref{sec3} evaluates the method on two industrial datasets with performance comparisons, ablation experiment, and parameter sensitivity analysis. Section~\ref{sec4} concludes the paper and discusses future work.
+
+\section{Problem description and model framework}
+\label{sec2}
+%% Use \subsection commands to start a subsection.
+\subsection{Problem description}
+\label{subsec1}
+Industrial quality prediction modeling faces two major problems: data missing and multi-rate sampling. Let the high-frequency process control variable sequence in the industrial process be $\textbf{X}_{\text{high}}\in \mathbb{R}^{kT\times d_x}$, with sampling period $\Delta t_{\text{high}}$, where $k = \Delta t_{\text{low}}/\Delta t_{\text{high}} \gg 1$, denotes the sampling rate ratio between low-frequency quality indicators and high-frequency process variables, $T$ is the temporal window length in low-frequency time steps, and $d_x$ is the number of process variables. The low-frequency quality indicator sequence is $\textbf{Y}_{\text{low}}\in \mathbb{R}^{T\times d_y}$, with sampling period $\Delta t_{\text{low}}$, where $d_y$ is the number of quality indicators. Simultaneously, define a missing mask matrix $\textbf{M}_{\text{low}}\in \{0,1\}^{T\times d_y}$, where ${\textbf{M}_{\text{low}}}_{t,i}=1$ indicates that the $i$-th indicator at the $t$-th low-frequency moment has an effective observation, otherwise 0.
+
+Conventional two-stage approaches typically consist of the following steps:
+
+(1)Cross-frequency time-dimensionality reduction: A fixed down-sampling or aggregation function $\Phi(\cdot)$ is applied to align the high-frequency variables with the low-frequency time scale:
+\begin{equation}
+ \textbf{X}_{\text{low}} = \Phi(\textbf{X}_{\text{high}})  
+\end{equation}
+
+(2)Imputation and prediction: An imputation function $g(\cdot)$ is applied to generate a complete imputed sequence from the low-frequency representations $\textbf{X}_{\text{low}}$ reduced from high-frequency process variables $\textbf{X}_{\text{high}}$, low-frequency quality indicators $\textbf{Y}_{\text{low}}$ and their masks $\textbf{M}_{\text{low}}$: 
+\begin{equation}
+\textbf{Y}_{\text{imp}} = g(\textbf{X}_{\text{low}},\textbf{Y}_{\text{low}},\textbf{M}_{\text{low}})
+\end{equation}
+
+The imputed sequence $\textbf{Y}_{\text{imp}}$ and low-frequency representation $\textbf{X}_{\text{low}}$ are then fed into an independent prediction model $f(\cdot)$ for training and prediction:
+\begin{equation}
+ \hat{\textbf{Y}} = f(\textbf{X}_{\text{low}},\textbf{Y}_{\text{imp}}) 
+\end{equation}
+
+This decoupling approach cannot rectify imputation bias during prediction and results in unidirectional error accumulation. To overcome this limitation, this paper aims to construct an end-to-end joint learning framework that learns a unified mapping model $f_{\theta}(\cdot)$, such that:
+\begin{equation}
+ \hat{\textbf{Y}} = f_{\theta}(g_{\theta}(\Phi(\textbf{X}_{\text{high}},\textbf{Y}_{\text{low}}),\textbf{Y}_{\text{low}},\textbf{M}_{\text{low}}),\Phi(\textbf{X}_{\text{high}},\textbf{Y}_{\text{low}})) 
+\end{equation}
+
+This function internalizes imputation within the prediction process, leverages low-frequency history to guide the dynamic aggregation of high-frequency information, and directly predicts future indicators from the original, incomplete multi-rate sampling data through unified optimization of parameter $\theta$.
+\subsection{Model Framework}
+\label{subsec2}
+This paper proposes a joint imputation and prediction model for cross-frequency industrial data with missing values. As illustrated in Fig.~\ref{fig1}, the model integrates three core modules within a unified end-to-end framework: a cross-frequency time-dimensionality reduction module based on dynamic weight aggregation, a mask-aware imputation network conditioned on the reduced high-frequency features, and a quality prediction module. The time-dimensionality reduction module aligns high-frequency process variables with low-frequency quality indicators in time dimensions. The dimension-reduced low-frequency representations, low-frequency labels and their mask are then fed into an imputation network to reconstruct missing labels. During each training iteration, the imputed label sequence is progressively refined. Finally the imputed historical labels and the aligned low-frequency representations are passed through the quality prediction module to predict future indicators. Within a unified framework, cross-frequency alignment, missing value imputation and future indicators prediction, are performed synchronously. 
+\begin{figure*}[t]%% placement specifier
+\centering%% For centre alignment of image.
+\includegraphics[width=1\textwidth]{fig1.png}
+\caption{Overall architecture diagram.}\label{fig1}
+\end{figure*}
+\subsubsection{Cross-frequency time-dimensionality reduction}
+Industrial processes commonly suffer from sampling frequency mismatches between high-frequency process control variables and low-frequency quality indicators. Traditional methods often address this through simple downsampling or mean pooling, which overlooks the most informative dynamic segment in high-frequency signals related to current low-frequency states. To address frequency mismatch, this paper adopts a lightweight dynamic weighted aggregation mechanism. This mechanism abandons the complex query-key similarity calculations in traditional attention mechanisms, and instead uses learnable linear weights conditioned on low-frequency history to perform weighted summation on enhanced features within high-frequency windows. This design preserves dynamic filtering capabilities while improving computational efficiency and training stability. For each low-frequency time step $t$, we need to extract the most relevant information from its corresponding $k$ high-frequency time steps. To effectively capture the local dynamic characteristics of high-frequency sequences, this paper first enhances the high-frequency process variables. Specifically, the original high-frequency process variable $\textbf{X}_{\text{high}}$ is divided into $T$ local windows $\textbf{X}_{\text seg}$ $\in \mathbb{R}^{k \times d_x}$ of length $k$ based on low-frequency steps. Each window is individually enhanced using only its internal high-frequency data.
+
+Causal convolution processing: Use one-dimensional causal convolution \citep{nauta2019causal} to extract local features for each high-frequency time point, ensuring temporal causality and preventing future information leakage.
+\begin{equation}
+    \textbf{X}_{\text{conv}_{t,i}} = \sigma\left( \sum_{j=0}^{r-1} \mathbf{W}_j \cdot \textbf{X}_{\text{seg}_{t,i-j}} + \textbf{b} \right)
+    \label{eq:ccn}
+\end{equation}
+where $r$ is the kernel size, $\textbf{W}_j$ and $\textbf{b}$ are learnable parameters, and $\sigma(\cdot)$ denotes an activation function. Crucially, for all $i - j < 1$, $\textbf{X}_{\text{seg}_{t,i-j}}$ is set to zero.
+
+First-order differential features: Calculate first-order differences within windows to enhance perception of process dynamics, and project to $d$ dimensional space through a linear layer:
+\begin{align}
+  \Delta \textbf{X}_{\text{seg}_t} &= \begin{cases} 
+  0,i=1 \\
+ \textbf{X}_{\text{seg}_{t,i}}-\textbf{X}_{\text{seg}_{t,i-1}},i=2,3,\ldots,k\\
+  \end{cases}\\
+  \textbf{X}_{\text{diff}} &= \textbf{W}_{\text{diff}}\cdot \Delta \textbf{X}_{\text{seg}} 
+\end{align}
+where $\textbf{X}_{\text{seg}_{t,i}}$ represents the $i$-th time step at the $t$-th low-frequency time window of $\textbf{X}_{\text{seg}}$, and $\textbf{W}_{\text{diff}}\in \mathbb{R}^{d\times d_x}$  is a learnable weight.
+
+The convolutional and differential features are concatenated along the channel dimension and fused into enhanced representation $\widetilde{\textbf{X}} \in \mathbb{R}^{kT \times d}$ through a linear layer:
+\begin{equation}
+ \widetilde{\textbf{X}} = \widetilde{\textbf{W}} \cdot \text{Concatenated}(\textbf{X}_{\text{conv}},\textbf{X}_{\text{diff}})  
+\end{equation}
+where $\widetilde{\textbf{W}}\in \mathbb{R}^{d\times 2d}$  is a learnable parameter.
+
+Using low-frequency historical labels $\textbf{Y}_{\text{his}}$ as a condition, a lightweight linear layer dynamically generates aggregation weights for each window:
+\begin{equation}\label{eq9}
+ \textbf{W}_{t} = \text{softmax}(\textbf{W}_{\omega} \cdot \textbf{Y}_t) 
+\end{equation}
+where $\textbf{W}_{\omega}\in \mathbb{R}^{k\times d_y}$ is a learnable parameter, $\textbf{Y}_t$ is the $t$-th high-frequency time step of $\textbf{Y}_{\text{his}}$. Finally, a weighted summation is performed on each window to obtain a time-dimensionality-reduced representation aligned with low-frequency moments:
+\begin{equation}\label{eq10}
+\textbf{x}_{\text{low}}^{(t)} = \sum_{i=1}^{k} \textbf{W}_{t,i} \cdot  \widetilde{\textbf{X}}_{t,i} 
+\end{equation}
+
+$\textbf{X}_{\text{low}}=[\textbf{x}_{\text{low}}^{(1)},\textbf{x}_{\text{low}}^{(2)},\ldots,\textbf{x}_{\text{low}}^{(T)}]$ $\in \mathbb{R}^{k \times d}$ serves as the low-frequency representations of $\textbf{X}_{\text{high}}$, where each time step aggregates information from the high-frequency process variables. When the sampling ratio $k$ is large, directly assigning weights to all $k$ points can lead to weight dilution, resulting in near-uniform and uninformative weight distributions. To address this, we introduce a chunking strategy that leverages the local redundancy commonly present in industrial high-frequency data. Specifically, if $k > k_{\rm thres}$, the enhanced segment of $k$ high-frequency points is partitioned into non-overlapping chunks of length $s$. Average pooling is applied within each chunk to obtain compact, de-redundant chunk-level representations. Importantly, this is a local compression step and differs fundamentally from global pooling. The dynamic aggregation mechanism in Eq. (\ref{eq9})-(\ref{eq10}) is then applied across these chunk-level summaries, preserving the model's ability to select the most informative segments.
+
+Formally, for each low-frequency time step $t$, the enhanced high-frequency segment $\tilde{\textbf{X}}_t$ is partitioned into $C = \lceil k / s \rceil$ non-overlapping chunks. The mean representation of the $c$-th chunk is computed as:
+\begin{equation}
+    \bar{\textbf{x}}_c^{(t)} = \frac{1}{|\mathcal{C}_c|} \sum_{i \in \mathcal{C}_c} \tilde{\textbf{X}}_{t,i},
+\end{equation}
+where $\mathcal{C}_c$ denotes the set of time indices in chunk $c$. The final aligned low-frequency vector is then obtained by dynamic weighting over these chunk-level summaries:
+\begin{equation}
+    \mathbf{x}_{\text{low}}^{(t)} = \sum_{c=1}^{C} w_c^{(t)} \bar{\mathbf{x}}_c^{(t)},
+\end{equation}
+with weights $\textbf{w}^{(t)} = [w_1^{(t)}, \dots, w_C^{(t)}]^\top$ generated as in Eq.(\ref{eq9}).
+
+\subsubsection{Imputation network}
+The module uses the time-dimensionality-reduced low-frequency representations to assist in reconstructing missing historical labels. The masked historical labels $\textbf{Y}_{\text{masked}}$, their observation mask $\textbf{M}_{\text{train}}$ and the time-dimensionality-reduced low-frequency low-frequency representations $\textbf{X}_{\text{low}}$ along the feature dimension to form a joint representation $\textbf{Z} \in \mathbb{R}^{T \times (2d_y + d)}$:
+\begin{equation}
+  \textbf{Z} = [\textbf{Y}_{\text{masked}},\textbf{M}_{\text{train}},\textbf{X}_{\text{low}}] 
+\end{equation}
+
+The joint feature is input into a bidirectional GRU \citep{bano2023summarization} (BiGRU) encoder for temporal modeling. Within the fixed T-step modeling window, BiGRU utilizes forward and backward recurrent units to leverage known observations both before and after the current time step, forming bidirectional constraints on the current imputation value. The encoded hidden state sequence $\textbf{H}_{\text{imp}}=[\textbf{h}_{\text{imp}}^{(1)},\textbf{h}_{\text{imp}}^{(2)},\ldots,\textbf{h}_{\text{imp}}^{(T)}] \in \mathbb{R}^{T \times h_{\rm imp}}$ is mapped back to the original output space through a linear projection layer to generate imputation results:
+\begin{equation}
+ \hat{\textbf{Y}}_{\text{imp}} = \textbf{W}_{\text{imp}} \cdot \textbf{H}_{\text{imp}}+\textbf{b}_{\text{imp}}
+\end{equation}
+
+The final imputed historical sequence is:
+\begin{equation}
+ \hat{\textbf{Y}}_{\text{his}} = \textbf{M}_{\text{his}} \odot \textbf{Y}_{\text{his}}+(1-\textbf{M}_{\text{his}}) \odot \hat{\textbf{Y}}_{\text{imp}}
+\end{equation}
+where $\textbf{W}_{\text{imp}}\in \mathbb{R}^{d_y\times h_{\rm imp}}$ and $\textbf{b}_{\text{imp}}$ are learnable parameters, $h_{\rm imp}$ is the hidden units number of BiGRU and $\odot$ denotes the hadamard product. This design effectively guides the model to generate reasonable and task-relevant imputation values in sparse observation conditions by explicitly introducing mask information and high-frequency features.
+\subsubsection{Joint training strategy for quality prediction and data imputation}
+This module predicts the next-step indicator value $\hat{\textbf{Y}}_{\text{cur}} \in \mathbb{R}^{d_y}$ from the imputed historical labels $\hat{\textbf{Y}}_{\text{his}}$ and time-dimensionality-reduced low-frequency representations $\textbf{X}_{\text{low}}$. $\hat{\textbf{Y}}_{\text{his}}$ and $\textbf{X}_{\text{low}}$ are concatenated along the feature dimension to form a joint sequence $\textbf{U}=[\textbf{u}^{(1)},\textbf{u}^{(2)},\ldots,\textbf{u}^{(T)}] \in \mathbb{R}^{T \times (d_y + d)}$, where $\textbf{u}^{(t)}=[\hat{\textbf{y}}_{\text{his}}^{(t)};\textbf{x}_{\text{low}}^{(t)}]$. To dynamically modulate the contribution of each variable to the prediction, a gating fusion mechanism is introduced. It generates gating weight vectors for each time step of the joint sequence through a learnable linear transformation and Sigmoid activation function:
+\begin{equation}
+ \textbf{G} = \sigma(\textbf{W}_{\text g}\cdot \textbf{U}) 
+\end{equation}
+where $\sigma(\cdot)$ is the sigmoid function, and $\textbf{W}_{\text g}\in \mathbb{R}^{(d_y+d)\times (d_y+d)}$ is a learnable parameter. The original features are then element-wise multiplied by these vectors to yield the gated representation:
+\begin{equation}
+ \tilde{\textbf{U}} = \textbf{G} \odot \textbf{U} 
+\end{equation}
+
+The gated sequence $\tilde{\textbf{U}}$ is fed into the GRU for encoding. The GRU captures short-term temporal dependencies within the window through its internal update and reset gate mechanisms, generating a hidden state sequence $\textbf{H}_{\text{pred}}=[\textbf{h}_{\text{pred}}^{(1)},
+\textbf{h}_{\text{pred}}^{(2)},\ldots,\textbf{h}_{\text{pred}}^{(T)}] \in \mathbb{R}^{T \times h_{\rm pred}}$. To further utilize temporal information across the entire window, a temporal attention mechanism is introduced. Specifically, each hidden state is independently scored by a learnable linear layer, and the resulting scores are normalized by softmax to obtain attention weights $\textbf{w}_t$. An aggregated state vector $\textbf{C}=\sum_{t=1}^{T} \textbf{w}_t \cdot h_{\text{pred}}^{(t)} \in \mathbb{R}^{h_{\text{pred}}}$ is then computed through weighted summation. Finally, $\textbf{C}$ is projected to the output space through a fully connected layer to generate the final prediction result:
+\begin{equation}
+ \hat{\textbf{Y}}_{\text{cur}} = \textbf{W}_{\text{pred}} \odot \textbf{C}+\textbf{b}_{\text{pred}} 
+\end{equation}
+where $\textbf{W}_{\text{pred}}\in \mathbb{R}^{d_y\times h_{\rm pred}}$ and $\textbf{b}_{\text{pred}}$ are learnable parameters, and $h_{\rm pred}$ is the hidden units number of GRU.
+
+This model adopts an end-to-end joint training strategy, which synchronously complete time-dimensionality reduction, imputation, and prediction in a single forward pass, and is optimized through a multi-task loss function. The specific training process is as follows:
+
+Single-step sliding windows extract samples from the original continuous sequence, with each sample containing:
+
+• $T$ time steps of high-frequency process variables $\textbf{X}_{\text{high}}$;
+
+• $T$ time steps of historical labels $\textbf{Y}_{\text{his}}$ and their observation masks $\textbf{M}_{\text{his}}$;
+
+• The ($T+1$)-th time step's current low-frequency indicators $\textbf{Y}_{\text{cur}}$ and its observation mask $\textbf{M}_{\text{cur}}$.
+
+Missing values in labels are zero-padded, and a random masking $\textbf{M}_{\text{imp}}$ is applied with probability $\rho$ to the observed positions in $\textbf{Y}_{\text{his}}$ to generate training mask $\textbf{M}_{\text{train}}$ for supervising the imputation capability.
+
+Forward propagation: 
+
+(1) $\textbf{X}_{\text{high}}$ is aligned to $\textbf{X}_{\text{low}}$ conditioned on $\textbf{Y}_{\text{his}}$ through reduction module; (2) $\textbf{Y}_{\text{masked}} = \textbf{Y}_{\text{his}} \odot \textbf{M}_{\text{train}}$ is concatenated with $\textbf{X}_{\text{low}}$ and passed through the imputation network to generate $\hat{\textbf{Y}}_{\text{imp}}$, which is combined with $\textbf{Y}_{\text{his}}$ to form the imputed historical sequence $\hat{\textbf{Y}}_{\text{his}}$; (3) $\hat{\textbf{Y}}_{\text{his}}$ is then concatenated with $\textbf{X}_{\text{low}}$ and passed through the prediction module to generate the prediction indicators $\hat{\textbf{Y}}_{\text{cur}}$. The updated $\hat{\textbf{Y}}_{\text{his}}$ is used as the new $\textbf{Y}_{\text{his}}$ for the next iteration while the original mask $\textbf{M}_{\text{his}}$ is preserved. To enable the model to jointly optimize imputation and prediction, a multi-task learning strategy is adopted, defining a composite loss function:
+\begin{align}
+  \mathcal{L\:\:\:} &= \lambda_1 \cdot \mathcal{L}_{\text{rec}} +\lambda_2 \cdot \mathcal{L}_{\text{imp}} +\lambda_3 \cdot \mathcal{L}_{\text{pred}}  \\  
+  \mathcal{L}_{\text{rec}} &=\text{MSE}(\textbf{Y}_{\text{his}},\hat{\textbf{Y}}_{\text{imp}},\textbf{M}_{\text{train}}) \\
+   \mathcal{L}_{\text{imp}} &=\text{MSE}(\textbf{Y}_{\text{his}},\hat{\textbf{Y}}_{\text{imp}},\textbf{M}_{\text{imp}}) \\
+    \mathcal{L}_{\text{pred}} &= \text{MSE}(\textbf{Y}_{\text {cur}},\hat{\textbf{Y}}_{\text{cur}},\textbf{M}_{\text{cur}})
+\end{align}
+where, reconstruction loss $\mathcal{L}_{\text{rec}}$ supervises the reconstruction accuracy of unmasked observed values; imputation loss $\mathcal{L}_{\text{imp}}$ governs the imputation of randomly masked observed values; prediction loss $\mathcal{L}_{\text{pred}}$ measures the prediction error of true observations at the next time step. All loss terms use mean squared error (MSE), with weighting coefficients $\lambda_1,\lambda_2,\lambda_3$ balancing each task. An equal-weighting scheme ($\lambda_1 = \lambda_2 = \lambda_3 = 1.0$) is adopted as the default configuration. For optimal performance, these weights can be fine-tuned via a grid search on a validation set. The model undergoes end-to-end backpropagation optimization through the Adam optimizer until convergence. This training strategy effectively achieves collaborative optimization of imputation and prediction, avoiding error accumulation in traditional two-stage methods.
+\begin{algorithm}[t]
+\caption{End-to-End Training for Joint Imputation and Prediction}
+\label{alg:joint_train}
+\begin{algorithmic}[1]
+\REQUIRE $\textbf{X}_{\text{high}}$, $\textbf{Y}_{\text{his}}$ with mask $\textbf{M}_{\text{his}}$, $\textbf{Y}_{\text{cur}}$ with mask $\textbf{M}_{\text{cur}}$, $T$, $\rho$, $\lambda_1$, $\lambda_2$, $\lambda_3$
+\ENSURE Current label $\textbf{Y}_{\text{cur}}$, Trained model parameters $\Theta$
+\STATE Initialize model parameters $\Theta$
+\FOR{each epoch = 1 to EPOCHS}
+    \STATE // Step 1. Generate random training mask
+    \STATE $\textbf{M}_{\text{imp}} \sim \text{Bernoulli}(1 - \rho)$
+    \STATE $\textbf{M}_{\text{train}} = \textbf{M}_{\text{his}} \odot \textbf{M}_{\text{imp}}$
+    \STATE $\textbf{Y}_{\text{masked}} = \textbf{Y}_{\text{his}} \odot \textbf{M}_{\text{train}}$
+    \STATE // Step 2. Cross-frequency dimensionality reduction
+    \FOR{$t = 0$ to $T-1$}
+        \STATE $\textbf{X}_{\text{seg}_t} = \textbf{X}_{\text{high}}[kt : k(t+1)]$ //$k$ is the scaling factor
+        \STATE $\textbf{X}_t = \text{Linear}(\text{Concat}(\text{CCN}(\textbf{X}_{\text{seg}_t}; k), \text{Diff}(\textbf{X}_{\text{seg}_t})))$
+        \STATE // Causal convolution and differential features
+        \STATE $\textbf{W}_t = \text{softmax}(\textbf{W}_\omega \textbf{Y}_{\text{his}}^{(t)})$
+        \STATE $\textbf{X}_{\text{low}}^{(t)} = \sum_{i=1}^{k} \textbf{W}_{t,i} \cdot \textbf{X}_{t,i}$
+    \ENDFOR
+    \STATE // Step 3. Joint imputation and prediction network
+    \STATE $\textbf{Z} = \text{Concat}(\textbf{Y}_{\text{masked}}, \textbf{M}_{\text{train}}, \textbf{X}_{\text{low}})$
+    \STATE $\hat{\textbf{Y}}_{\text{imp}} = \text{Linear}(\text{BiGRU}(Z))$
+    \STATE $\hat{\textbf{Y}}_{\text{his}} = \textbf{M}_{\text{his}} \odot \textbf{Y}_{\text{his}} + (1 - \textbf{M}_{\text{his}}) \odot \hat{\textbf{Y}}_{\text{imp}}$ //Imputation
+    \STATE $\textbf{U} = \text{Concat}(\hat{\textbf{Y}}_{\text{imp}}, \textbf{X}_{\text{low}})$
+    \STATE $\hat{\textbf{U}} = \sigma(\textbf{W}_g \cdot \textbf{U}) \odot \textbf{U}$ //Gated $\textbf{U}$
+    \STATE $\textbf{C} = \text{Attention}(\text{GRU}(\hat{U}))$
+    \STATE $\hat{\textbf{Y}}_{\text{cur}} = \text{Linear}(\textbf{C})$ //Quality prediction
+    \STATE $\mathcal{L} = \lambda_1 \mathcal{L}_{\text{rec}} + \lambda_2 \mathcal{L}_{\text{imp}} + \lambda_3 \mathcal{L}_{\text{pred}}$ //Multi-task loss
+    \STATE Backward($\mathcal{L}$) //Optimization and update parameters
+    \STATE $\Theta = \text{OptimizerStep}(\Theta)$
+    \STATE $\hat{\textbf{Y}}_{\text{his}} = \hat{\textbf{Y}}_{\text{his}}$ //Iterative update
+\ENDFOR
+\RETURN $\Theta$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Experiments and results analysis}
+\label{sec3}
+\subsection{Comparative methods and evaluation metrics}
+To evaluate the performance of the proposed joint imputation and prediction model, the following methods were selected for comparison in this paper:
+
+•KNN-MLP: A traditional two-stage paradigm that first imputes missing values through KNN interpolation, and then make predictions through MLP;
+
+•SAITS-Transformer: A two-stage approach that employs the SAITS model for imputation and a standard Transformer for subsequent prediction, both leveraging attention mechanisms;
+
+•TimesNet \citep{wutimesnet}: A general time series model originally designed for various temporal tasks such as prediction, imputation, and classification. In this paper, it is applied to a two-stage process. Firstly, its imputation capability is utilized to impute missing values, and then the imputed complete sequence is used for prediction;
+
+•iTransformer \citep{liuitransformer}: It adopts a two-stage strategy as well, and use inverted Transformer architecture to separately implement imputation and prediction tasks.
+
+•End-to-end joint imputation-prediction methods: Biased TCGN \citep{chen2024biased}, GinAR \citep{yu2024ginar} and IBN \citep{ma2025ibn}. 
+
+Evaluation metrics include the mean absolute error (MAE), root mean square error (RMSE), mean absolute percentage error (MAPE), and the coefficient of determination ($\text R^2$). All experiments are conducted under identical data partitioning and preprocessing conditions to ensure fair comparison.
+\subsection{Sulfur recovery unit process}
+\begin{table}[!htbp]
+\centering
+\caption{SRU dataset variable description.}
+\label{tab1}
+\small
+\begin{tabular}{lllc}
+\hline
+Type & No. & Variable & Unit \\
+\hline
+\multirow{5}{*}{Process variables} & 1 & MEA-GAS & Nm$^3$/h \\
+ & 2 & AIR-MEA1 & Nm$^3$/h \\
+ & 3 & AIR-MEA2 & Nm$^3$/h \\
+ & 4 & AIR-SWS & Nm$^3$/h \\
+ & 5 & SWS-GAS & Nm$^3$/h \\
+\multirow{2}{*}{Quality indicators} & 1 & SO$_2$ & mol/m$^3$ \\
+ & 2 & H$_2$S & mol/m$^3$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The SRU is a key environmental protection device in refineries for processing sulfur-containing acid gases and recovering elemental sulfur \citep{patane2021echo}. Its main process variables are two types of acid gases: monoethanolamine (MEA) gas, rich in $\rm H_2S$, and acid water stripper (SWS) gas, rich in $\rm H_2S$ and $\rm NH_3$. These gases combust in the combustion chamber, converting $\rm H_2S$ to pure sulfur and generating $\rm SO_2$. The sulfur is cooled into liquid form and recovered, while the residual sulfur-containing gases ($\rm H_2S$ and $\rm SO_2$) require concentration detection before being emitted into the atmosphere. In this paper, we adopted the publicly available SRU dataset from Fortuna et al. \citep{fortuna2003soft}, which provides minute-level normalized data. The details of the dataset are summarized in Table~\ref{tab1}. To simulate real industrial low-frequency sampling scenarios, we downsampled the quality indicators to one observation every 5 minutes, introduced 20\% missing values, and ultimately constructed a dataset containing 2,880 samples. After sliding window processing, a test set is built with a 0.2 ratio.
+\begin{figure}[!htbp]%% placement specifier
+\centering%% For centre alignment of image.
+\includegraphics[width=0.9\columnwidth]{fig2.png}
+\caption{Sulfur recovery unit process diagram.}\label{fig2}
+\end{figure}
+\begin{figure}[!htbp]%% placement specifier
+\centering%% For centre alignment of image.
+\includegraphics[width=1\columnwidth]{fig3.png}
+\caption{Detailed prediction results of $\rm H_2S$ for various models.}\label{fig3}
+\end{figure}
+\begin{figure}[t]%% placement specifier
+\centering%% For centre alignment of image.
+\includegraphics[width=1\columnwidth]{fig4.png}
+\caption{Detailed prediction results of $\rm SO_2$ for various models.}\label{fig4}
+\end{figure}
+\begin{table*}[t]
+\centering
+\caption{Comprehensive performance comparison on the SRU dataset: prediction accuracy for H$_2$S and SO$_2$, and training time. Our results in \textbf{bold}.}
+\label{tab2}
+\small
+\begin{tabular}{l c c c c c c c c c}
+\hline
+\multirow{2}{*}{Model} &
+\multicolumn{4}{c}{H$_2$S} &
+\multicolumn{4}{c}{SO$_2$} &
+\multirow{2}{*}{\makecell{Training time \\ (Impute+Predict)}} \\
+\cline{2-5} \cline{6-9}
+& MAE & RMSE & MAPE & $\text{R}^2$ & MAE & RMSE & MAPE & $\text{R}^2$ & \\
+\hline
+KNN-MLP           & 0.5930 & 0.8648 & 1.2958 & 0.2947 & 1.1204 & 1.3452 & 5.2906 & $<0$   & 12s \\
+SAITS-Transformer & 0.6925 & 0.9729 & 1.3794 & 0.1074 & 0.9625 & 1.2227 & 7.1167 & $<0$   & 1min40s+2min15s \\
+iTransformer      & 0.6482 & 0.8440 & 1.1535 & 0.3282 & 0.6171 & 0.8596 & 6.0923 & 0.3707 & 57s+2min \\
+TimesNet          & 0.6881 & 0.8808 & 1.1240 & 0.2683 & 0.8049 & 1.0088 & 3.4323 & 0.1333 & 1min39s+2min \\
+BiasedTCGN   &0.5882 & 0.7898  & 1.3499 & 0.4117 & 0.7422 & 0.9633 & 3.6996 & 0.2098 & 45s \\
+GinAR        &0.5862 & 0.7600  & 1.0838 & 0.4553 & 0.6784 & 0.8940 &  4.1597 & 0.3193 & 1min15s \\
+IBN          &0.5916 & 0.7787 &  0.8574 & 0.4281 & 0.5894 & 0.7720 &  5.3020 & 0.4924 & 1min30s \\
+\textbf{Ours}     & \textbf{0.5837} & \textbf{0.7537} & \textbf{0.9171} & \textbf{0.4643} & \textbf{0.5717} & \textbf{0.7348} & \textbf{3.5476} & \textbf{0.5401} & \textbf{30s} \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[!htbp]
+\centering
+\caption{Ablation experiments on the SRU dataset: prediction performance of H$_2$S and SO$_2$ under different module variants, along with training time.}
+\label{tab3}
+\small
+\begin{tabular}{l c c c c c c c c c}
+\hline
+\multirow{2}{*}{Module} &
+\multicolumn{4}{c}{H$_2$S} &
+\multicolumn{4}{c}{SO$_2$} &
+\multirow{2}{*}{\makecell{Training \\ Time}} \\
+\cline{2-5} \cline{6-9}
+& MAE & RMSE & MAPE & $\text{R}^2$ & MAE & RMSE & MAPE & $\text{R}^2$ & \\
+\hline
+w/o CCN &0.6255 & 0.8368 &1.1209&0.3395&0.7874&0.9891&3.1801&0.1668&28s  \\
+Mean         & 0.7046 & 0.9015 & 1.0970 & 0.2336 & 0.7852 & 0.9937 & 3.3249 & 0.1591 & 21s \\
+Attention    & 0.6536 & 0.8593 & 1.1518 & 0.3037 & 0.6687 & 0.8505 & 3.9669 & 0.3840 & 40s \\
+MLP          & 0.6408 & 0.8318 & 1.0829 & 0.3475 & 0.6123 & 0.8177 & 4.7668 & 0.4305 & 19s \\
+Transformer  & 0.6179 & 0.7885 & 0.9359 & 0.4137 & 0.6218 & 0.7958 & 3.5721 & 0.4606 & 39s \\
+Separation   & 0.6336 & 0.7975 & 0.9471 & 0.4002 & 0.5959 & 0.7672 & 3.1781 & 0.4987 & 35s \\
+\textbf{Ours}& \textbf{0.5837} & \textbf{0.7537} & \textbf{0.9171} & \textbf{0.4643} & \textbf{0.5717} & \textbf{0.7348} & \textbf{3.5476} & \textbf{0.5401} & \textbf{30s} \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[!htbp]
+\centering
+\caption{Window size sensitivity analysis on the SRU dataset: prediction accuracy of H$_2$S and SO$_2$ under different $T$.}
+\label{tab4}
+\small
+\begin{tabular}{l c c c c c c c c}
+\hline
+\multirow{2}{*}{Window size} &
+\multicolumn{4}{c}{H$_2$S} &
+\multicolumn{4}{c}{SO$_2$} \\
+\cline{2-5} \cline{6-9}
+& MAE & RMSE & MAPE & $\text{R}^2$ & MAE & RMSE & MAPE & $\text{R}^2$ \\
+\hline
+T=2  & 0.6107 & 0.7708 & 1.1014 & 0.4440 & 0.6249 & 0.7932 & 3.6010 & 0.4642 \\
+\textbf{T=4}  & \textbf{0.5837} & \textbf{0.7537} & \textbf{0.9171} & \textbf{0.4643} & \textbf{0.5717} & \textbf{0.7348} & \textbf{3.5476} & \textbf{0.5401} \\
+T=8  & 0.5879 & 0.7592 & 0.9528 & 0.4390 & 0.5976 & 0.7586 & 3.3134 & 0.5116 \\
+T=10 & 0.5806 & 0.7554 & 0.8634 & 0.4439 & 0.6514 & 0.8205 & 3.1750 & 0.4299 \\
+\hline
+\end{tabular}
+\end{table*}
+
+On the SRU dataset, the proposed joint model is compared with seven methods, including traditional two-stage baselines and recent end-to-end joint modeling methods. Experimental results are shown in Table~\ref{tab2}, and visualization comparisons of test set predictions are shown in Fig.~\ref{fig3} and Fig.~\ref{fig4}. As shown in Table~\ref{tab2}, the proposed joint model achieves optimal comprehensive performance in predicting both $\rm H_2S$ and $\rm SO_2$. In the $\rm H_2S$ prediction task, various models exhibit no significant difference in the prediction performance. Our method achieves the MAE of 0.5837, slightly outperforming the second-best method, GinAR with 0.5862. In the $\rm SO_2$ prediction task, traditional baseline methods show poorer fitting effects, while our method retains the best performance. As illustrated in Fig.~\ref{fig3} and Fig.~\ref{fig4}, our method generally follows the trend of true values well. Although sharp peaks in high-concentration regions are not perfectly reconstructed, the prediction deviations remain substantially smaller than those of other methods.
+In comparison, traditional methods generally exhibit overall offset or over-smoothing; TimesNet partially track trends but exhibits lag at abrupt transitions; iTransformer outperforms some joint models in the $\rm SO_2$ prediction task, yet still falls short of  our method in prediction stability and peak fitting under highly volatile conditions. Among the other end-to-end joint modeling methods, IBN demonstrates the strongest overall performance, only marginally inferior to our method. Overall, the joint model outperforms the traditional two-stage baseline methods, validating the effectiveness of the joint modeling paradigm. In addition, the training time in Table~\ref{tab2} shows that our method our method requires only 30 seconds for end-to-end training, significantly faster than other comparative methods, which demonstrates that the model maintains high accuracy while achieving good computational efficiency.
+
+To verify the effectiveness of each module, we conducted ablation experiments, and results are shown in Table~\ref{tab3}. The contribution of the CCN module is validated through ablation. Its removal causes a significant performance degradation, with MAE increasing to 0.6255 for H$_2$S and 0.7874 for SO$_2$. This demonstrates that CCN, through its causal convolution and differential feature extraction, effectively captures local dynamic patterns in high-frequency process variables, which is crucial for cross-frequency alignment. Furthermore, experiments indicate that the joint training strategy is crucial for model performance. When imputation and prediction are separated and trained individually, the prediction MAE increases and the $\text R^2$ decreases, performing significantly inferior to the joint training approach. When replacing dynamic linear aggregation with mean pooling \citep{zafar2022comparison} for dimensionality reduction, the MAE for $\rm H_2S$ and $\rm SO_2$ prediction increases and $\text R^2$ significantly decrease; while the standard attention mechanism exhibit performance improvements compared to mean pooling, its performance is still inferior to dynamic linear aggregation, and the computation time increases. In the imputation network, using simple MLP instead of BiGRU improves training efficiency but substantially degrades performance; adopting a Transformer architecture for imputation increases training time and yields slightly worse results than our BiGRU-based design. We further investigate the model’s sensitivity to the temporal window size $T$, with results shown in Table~\ref{tab4}. Results indicate that $T$=4 achieves the best performance balance on the SRU dataset. When reducing $T$ to 2 or increasing it to 8 slightly degrades prediction accuracy, while further increasing $T$ to 10 leads to a significantly decrease in performance and substantially longer training time. To validate the effectiveness of our multi-task loss, we analyze the sensitivity to weighting coefficients $(\lambda_1, \lambda_2, \lambda_3)$, with results in Table~\ref{tab5}. The equal-weighting configuration $(1,1,1)$ yields optimal performance. Disabling the reconstruction loss ($\lambda_1=0$) impairs the model's ability to learn high-quality feature representations, while disabling the imputation loss ($\lambda_2=0$) weakens its capacity to handle missing data, both leading to significant performance degradation. Notably, removing both causes a sharp decline in prediction accuracy, demonstrating the necessity of joint multi-task learning.
+\begin{table}[!htbp]
+\centering
+\caption{Sensitivity analysis of loss weighting coefficients ($\lambda_1$, $\lambda_2$, $\lambda_3$) on the SRU dataset.}
+\label{tab5}
+\small
+\begin{tabular}{ccc c cc}
+\hline
+\multicolumn{3}{c}{Loss weight} & \multicolumn{2}{c}{MAE} \\
+\cline{1-3} \cline{4-5}
+$\lambda_1$ & $\lambda_2$ & $\lambda_3$ & H$_2$S & SO$_2$ \\
+\hline
+1 & 1 & 0.5 & 0.5942 & 0.6445 \\
+\textbf{1} & \textbf{1} & \textbf{1} & \textbf{0.5837} & \textbf{0.5717} \\
+1 & 1 & 2 & 0.5652 & 0.6237 \\
+\textbf{0} & 1 & 1 & 0.6424 & 0.8385 \\
+1 & \textbf{0} & 1 & 0.6013 & 0.6959 \\
+\textbf{0} & \textbf{0} & 1 & 0.6346 & 0.9725 \\
+\hline
+\end{tabular}
+\end{table}
+
+To assess robustness, we evaluate our model under different missing rates and patterns. As shown in Table~\ref{tab6}, performance degrades moderately when data is randomly missing from 20\% to 70\%. The MAE increases from 0.5837 to 0.6548 for H$_2$S and from 0.5717 to 0.6462 for SO$_2$. Under block-wise missing, the decline is more significant. The MAE rises to 0.6990 for H$_2$S and 0.7151 for SO$_2$ at 70\% missing, yet the model remains functional. This demonstrates that our model possesses a certain degree of robustness against severe and structured data loss.
+
+\begin{table}[!htbp]
+\centering
+\caption{Robustness analysis of the proposed model under varying missing rates and patterns on the SRU dataset.}
+\label{tab6}
+\small
+\begin{tabular}{l c c c c c}
+\hline
+Missing  & Missing Rate & \multicolumn{2}{c}{H$_2$S}& \multicolumn{2}{c}{SO$_2$} \\
+\cline{3-6}
+Pattern& (\%) & MAE &  R$^2$& MAE &  R$^2$\\
+\hline
+random & 20 & 0.5837 &0.4643& 0.5717&0.5401 \\
+missing& 50 & 0.5894 & 0.4576 & 0.5807 & 0.5225 \\
+(RM)& 70 & 0.6548 & 0.3487 & 0.6462 & 0.4149  \\
+\hline
+block-wise & 20 & 0.5982 & 0.4044& 0.5979 & 0.4769  \\
+misssing& 50 & 0.6455& 0.3131& 0.6909 & 0.3683  \\
+(BM)& 70 & 0.6713 & 0.2955 &0.7151 & 0.3038 \\
+\hline
+\end{tabular}
+\end{table}%待做
+\subsection{Smelting process}
+The smelting process is an important stage in pyrometallurgy. Oxygen-enriched air and fuel are blown into the smelting furnace through spray guns, causing concentrate and flux to undergo oxidation-reduction reactions at high temperatures and producing the products and slag. Product quality indicators include matte temperature, Fe-Si ratio in slag and matte grade, and require manual sampling and assaying, with low sampling frequency and severe missing values. This experiment utilizes three months of continuous operational data from a certain smelting plant, with the first two months used for training and validation, and the last month as the test set. The details of the dataset are summarized in Table~\ref{tab7}.
+\begin{table}[!htbp]
+\centering
+\caption{Smelting dataset variable description.}
+\label{tab7}
+\small
+\begin{tabular}{lllll}
+\hline
+Type & No. & Variable &\makecell[l]{Sampling\\Period}& Unit \\
+\hline
+\multirow{8}{*}{\makecell[l]{Process\\variables}} & 1 & Concentrate flow & 1min & t/h \\
+& 2 & Coal flow & 1min & t/h \\
+& 3 & Cold material flow & 1min & Nm$^3$/h \\
+& 4 & Natural gas flow & 1min & Nm$^3$/h \\
+& 5 & \makecell[l]{Smelting oxygen\\flow} & 1min & Nm$^3$/h \\
+& 6 & \makecell[l]{Smelting compressed\\air flow} & 1min & Nm$^3$/h \\
+\multirow{3}{*}{\makecell[l]{Quality\\indicators}} & 1 & Matte temperature & 1h & $^\circ$C \\
+& 2 & Fe-Si ratio & $\geq$1h & \% \\
+& 3 & Grade & $\geq$1h & \% \\
+\hline
+\end{tabular}
+\end{table}
+
+The same evaluation method is applied to the smelting dataset. Experimental results are shown in Table~\ref{tab9} and visualization comparisons of test set predictions are shown in Fig.~\ref{fig5}--\ref{fig7}. Due to data confidentiality constraints, all values in the figures have been normalized. As shown in Table~\ref{tab9}, the prediction difficulty varies significantly across quality indicators. In the matte temperature prediction task, our method slightly outperforms IBN and BiasedTCGN, with the MAE about 0.14 lower than the second-best method, while traditional baseline methods show significantly weaker fitting effects. As illustrated in Fig.~\ref{fig5}, our method generally follows the overall trend changes, though fitting effects at some peak points are inadequate. In the Fe-Si ratio and the grade prediction tasks, our method significantly outperforms other methods. Fig.~\ref{fig6} and Fig.~\ref{fig7} indicate that prediction curves of our method are relatively smooth and highly consistent with true value trends, with minor deviations in some high-fluctuation regions. Among the joint models, BiasedTCGN, GinAR, and IBN all demonstrate improved stability compared to two-stage baselines, yet their prediction accuracy remains slightly inferior to ours. Notably,among two-stage methods, iTransformer achieves relative robust performance, demonstrating the strength of its inverted Transformer architecture. Prediction curves of other models show larger fluctuations, partially capturing the general trend of output indicators but with significant overall deviation. In terms of training efficiency, Table~\ref{tab8} shows that our method is still significantly faster than all the comparative methods. This advantage comes from our lightweight architecture. We replace the complex attention mechanism with a dynamic aggregation module enhanced by causal convolution and use BiGRU instead of Transformer for imputation. This design effectively mitigates the training inefficiency and overfitting risks associated with overly complex models, thereby demonstrating the computational advantages of our method in complex industrial scenarios.
+\begin{table}[!htbp]
+\centering
+\caption{Training time (Impute + Predict) on the smelting dataset.}
+\label{tab8}
+\small
+\begin{tabular}{l c}
+\hline
+Model & Training time \\
+\hline
+KNN-MLP           & 20s \\
+SAITS-Transformer & 1min + 2min \\
+iTransformer      & 40s + 2min \\
+TimesNet          & 1min + 2min20s \\
+BiasedTCGN        & 1min \\
+GinAR            & 1min30s \\
+IBN              & 1min50s \\
+\textbf{Ours}     & \textbf{40s} \\
+\hline
+\end{tabular}
+\end{table}
+\begin{figure}[t]%% placement specifier
+\centering%% For centre alignment of image.
+\includegraphics[width=1\columnwidth]{fig5.png}
+\caption{Detailed prediction results of matte temperature for various models.}
+\label{fig5}
+\end{figure}
+\begin{table*}[t]
+\centering
+\caption{Comprehensive performance comparison on the smelting process dataset: prediction accuracy for matte temperature, Fe-Si ratio, and grade, along with training time. Our results in \textbf{bold}.}
+\label{tab9}
+\small
+\begin{tabular}{l c c c c c c c c c c c c}
+\hline
+\multirow{2}{*}{Model} &
+\multicolumn{4}{c}{Matte Temperature} &
+\multicolumn{4}{c}{Fe-Si Ratio} &
+\multicolumn{4}{c}{Grade}\\
+\cline{2-5} \cline{6-9} \cline{10-13}
+& MAE & RMSE & MAPE & $\text{R}^2$ & MAE & RMSE & MAPE & $\text{R}^2$ & MAE & RMSE & MAPE & $\text{R}^2$ \\
+\hline
+KNN-MLP           & 11.540 & 14.546 & 0.0091 & $<0$ & 0.0544 & 0.0725 & 0.0699 & $<0$ & 0.6549 & 0.8515 & 0.0093 & 0.0605\\
+SAITS-Transformer & 12.213 & 15.413 & 0.0096 & $<0$ & 0.0309 & 0.0388 & 0.0387 & 0.7092 & 0.6887 & 0.8851 & 0.0098 & $<0$\\
+iTransformer      & 9.4576 & 12.198 & 0.0074 & 0.0773 & 0.0269 & 0.0364 & 0.0339 & 0.7446 & 0.4101 & 0.5690 & 0.0059 & 0.5804 \\
+TimesNet          & 9.2184 & 11.743 & 0.0072 & 0.1449 & 0.0287 & 0.0386 & 0.0366 & 0.7125 & 0.5033 & 0.6351 & 0.0072 & 0.4773\\
+BiasedTCGN        & 9.2371 & 11.723 & 0.0072 & 0.1479 & 0.0203 & 0.0260 & 0.0252 & 0.8692 & 0.4087 & 0.5225 &  0.0058  & 0.6462\\
+GinAR             &9.9899 & 12.633 & 0.0078 & 0.0105 & 0.0241  & 0.0303 & 0.0304 & 0.8233 & 0.4535 & 0.5985 & 0.0065 & 0.5359\\
+IBN               &9.1748 & 11.847 & 0.0072 & 0.1298 &0.0161 & 0.0206 & 0.0200 & 0.9181&0.4035 & 0.5350 & 0.0058 & 0.6291\\
+\textbf{Ours}     & \textbf{9.0364} & \textbf{11.472} & \textbf{0.0071} & \textbf{0.1840} & \textbf{0.0115} & \textbf{0.0170} & \textbf{0.0141} & \textbf{0.9445} & \textbf{0.3557} & \textbf{0.5017} & \textbf{0.0051} & \textbf{0.6738}\\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[!htbp]
+\centering
+\caption{Ablation experiments on the smelting process dataset: prediction performance of matte temperature, Fe-Si ratio, and grade under different module variants.}
+\label{tab10}
+\small
+\begin{tabular}{l c c c c c c c c c c c c c}
+\hline
+\multirow{2}{*}{Module} &
+\multicolumn{4}{c}{Matte Temperature} &
+\multicolumn{4}{c}{Fe-Si Ratio} &
+\multicolumn{4}{c}{Grade} \\
+\cline{2-5} \cline{6-9} \cline{10-13}
+& MAE & RMSE & MAPE & $\text{R}^2$ & MAE & RMSE & MAPE & $\text{R}^2$ & MAE & RMSE & MAPE & $\text{R}^2$ \\
+\hline
+w/o CCN & 9.4438 & 11.8415 & 0.0074  &0.1212 & 0.0121 & 0.0172 & 0.0149 & 0.9429 & 0.3619 & 0.5060 & 0.0052 & 0.6682 \\
+Mean         & 9.6121 & 12.216 & 0.0075 & 0.0746 & 0.0130 & 0.0179 & 0.0161 & 0.9380 & 0.3721 & 0.5081 & 0.0053 & 0.6654 \\
+Attention    & 9.2380 & 11.715 & 0.0072 & 0.1491 & 0.0115 & 0.0170 & 0.0141 & 0.9440 & 0.3615 & 0.5041 & 0.0052 & 0.6706 \\
+MLP          & 10.182 & 12.735 & 0.0080 & 0.0298 & 0.0363 & 0.0496 & 0.0455 & 0.5249 & 0.5489 & 0.7185 & 0.0078 & 0.3309 \\
+Transformer  & 9.5438 & 12.100 & 0.0075 & 0.0921 & 0.0145 & 0.0230 & 0.0181 & 0.9290 & 0.4131 & 0.5960 & 0.0059 & 0.6162 \\
+Separation   & 9.6696 & 12.329 & 0.0076 & 0.0574 & 0.0205 & 0.0282 & 0.0256 & 0.8462 & 0.5024 & 0.6468 & 0.0072 & 0.4578 \\
+\textbf{Ours}& \textbf{9.0364} & \textbf{11.472} & \textbf{0.0071} & \textbf{0.1840} & \textbf{0.0114} & \textbf{0.0170} & \textbf{0.0141} & \textbf{0.9444} & \textbf{0.3557} & \textbf{0.5017} & \textbf{0.0051} & \textbf{0.6738} \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[!htbp]
+\centering
+\caption{Window size sensitivity analysis on the smelting process dataset: prediction accuracy under different $T$.}
+\label{tab11}
+\small
+\begin{tabular}{l c c c c c c c c c c c c c}
+\hline
+\multirow{2}{*}{Window size} &
+\multicolumn{4}{c}{Matte Temperature} &
+\multicolumn{4}{c}{Fe-Si Ratio} &
+\multicolumn{4}{c}{Grade} \\
+\cline{2-5} \cline{6-9} \cline{10-13}
+& MAE & RMSE & MAPE & $\text{R}^2$ & MAE & RMSE & MAPE & $\text{R}^2$ & MAE & RMSE & MAPE & $\text{R}^2$ \\
+\hline
+$T$=2   & 9.6384 & 12.174 & 0.0076 & 0.1675 & 0.0141 & 0.0189 & 0.0176 & 0.9310 & 0.3684 & 0.5112 & 0.0053 & 0.6614 \\
+\textbf{$T$=4}   & \textbf{9.0364} & \textbf{11.472} & \textbf{0.0071} & \textbf{0.1840} & \textbf{0.0114} & \textbf{0.0170} & \textbf{0.0141} & \textbf{0.9444} & \textbf{0.3557} & \textbf{0.5017} & \textbf{0.0051} & \textbf{0.6738} \\
+$T$=8   & 9.0473 & 11.327 & 0.0071 & 0.1574 & 0.0120 & 0.0169 & 0.0148 & 0.9456 & 0.3614 & 0.5078 & 0.0052 & 0.6702 \\
+$T$=10  & 9.3405 & 11.808 & 0.0073 & 0.1408 & 0.0140 & 0.0191 & 0.0176 & 0.9315 & 0.3839 & 0.5303 & 0.0055 & 0.6367 \\
+\hline
+\end{tabular}
+\end{table*}
+
+Ablation and window sensitivity analyses were also conducted on this dataset, with results showed in Table~\ref{tab10} and ~\ref{tab11}. Ablation experiments show that the performance advantage of our model stems from the synergistic effect of multiple key components. Specifically, the CCN effectively captures local dynamic patterns in high-frequency process variables, and its removal leads to a significant degradation in prediction accuracy. The proposed dynamic weight aggregation mechanism adaptively fuses high-frequency information guided by low-frequency historical labels. Replacing it with mean pooling results in a significant decrease in prediction accuracy across all tasks, indicating that simple averaging tends to smooth out crucial dynamic information in high-frequency windows. In contrast, our method adaptively assigns weights to high-frequency segments based on low-frequency historical labels, effectively preserving the most informative process features for prediction. Furthermore, the joint modeling architecture provides additional performance improvements. When imputation and prediction are trained separately, the MAE increases by approximately 0.6, 0.01, and 0.15 on matte temperature, Fe-Si ratio, and grade prediction tasks, respectively, demonstrating that the two-stage decoupling leads to error accumulation. In contrast, end-to-end joint training forms an effective error correction mechanism through internal feedback. In the imputation network,the BiGRU structure achieves an optimal balance between performance and efficiency under short temporal windows. As shown in Table~\ref{tab10}, replacing BiGRU with MLP reduces $\text R^2$ by 0.15, 0.40, and 0.30 across the three tasks, respectively, due to its limited temporal modeling capability. Although the Transformer achieves comparable performance, it requires longer training time and is prone to overfitting on short sequences with $T=4$. In contrast, BiGRU leverages bidirectional information flow to effectively constrain the imputed values within a 4-step window, balancing robustness and computational efficiency. Unlike the SRU process, the smelting process exhibits longer dynamic response times, suggesting that a larger modeling window might be theoretically beneficial. However, experimental results indicate that $T=4$ remains optimal. This is because smaller windows provide insufficient information, while larger ones introduce redundant historical noise that degrades model stability. 
+\begin{figure}[!htbp]%% placement specifier
+\centering%% For centre alignment of image.
+\includegraphics[width=1\columnwidth]{fig6.png}
+\caption{Detailed prediction results of Fe-Si ratio for various models.}
+\label{fig6}
+\end{figure}
+\begin{figure}[!htbp]%% placement specifier
+\centering%% For centre alignment of image.
+\includegraphics[width=1\columnwidth]{fig7.png}
+\caption{Detailed prediction results of grade for various models.}
+\label{fig7}
+\end{figure}
+\section{Conclusion and future work}
+\label{sec4}
+This paper addresses two major problems in industrial processes: data frequency mismatch and data missing by proposing an end-to-end joint imputation and prediction model. The model effectively aligns high-frequency process variables with low-frequency quality indicators through a dynamic linear aggregation mechanism enhanced by causal convolution; it directly incorporates high-frequency features into BiGRU imputation networks and collaboratively utilizes imputed results with high-frequency features for gated prediction, effectively avoiding error accumulation in traditional two-stage methods. Experiments on two industrial datasets, the SRU and the smelting process, demonstrate that the proposed method achieves superior performance in both prediction accuracy and computational efficiency. Specifically, the model achieves the following MAE: on the SRU dataset, \textbf{0.5837} for $\rm H_2S$ and \textbf{0.5717} for $\rm SO_2$; on the smelting process dataset, \textbf{9.0364} for matte temperature, \textbf{0.0115} for Fe-Si ratio, and \textbf{0.3557} for matte grade.
+
+Future work may consider the following directions. Firstly, variable-length or hierarchical temporal window mechanisms could be explored to enhance the model's capability in capturing long-term dynamic dependencies; secondly, an uncertainty quantification module could be introduced to provide confidence estimates for predictions, thereby supporting risk-aware decision-making in high-risk scenarios. To enhance physical consistency of the model and extrapolation ability of the model, metallurgical or chemical process mechanisms such as mass conservation and energy balance, could be incorporated as soft constraints or regularization terms into the joint loss function, constructing a data-mechanism dual-driven hybrid modeling paradigm. Such approaches could not only enhance extrapolation capability of the model in data-scarce regions but also significantly improve its interpretability and engineering credibility, providing new pathways for intelligent modeling of complex industrial processes. 
+
+% The Appendices part is started with the command \appendix;
+%% appendix sections are then done as normal sections
+% \appendix
+%\section{Example Appendix Section}
+% \label{app1}
+\section*{Acknowledgement}
+This work was supported by the Joint Funds of the National Natural Science Foundation of China 
+(U24A20269).
+\bibliographystyle{elsarticle-num}
+\bibliography{ref}
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-num.tex'.
+% Appendix text.
+\end{document}
